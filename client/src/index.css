@@ -1,0 +1,618 @@
+/* =========================================
+   CloudResolve — Design System & CSS Variables
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* -------------------------------------------------------
+   Tailwind Theme Configuration
+   ------------------------------------------------------- */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-background: var(--page);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--ink);
+
+  --color-primary: var(--accent);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--ink);
+
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--ink);
+
+  --color-destructive: var(--bad);
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: var(--edge);
+  --color-input: var(--edge);
+  --color-ring: var(--accent);
+
+  --color-success: var(--good);
+  --color-warning: var(--warn);
+  --color-error: var(--bad);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+}
+
+/* -------------------------------------------------------
+   Global Design Variables
+   ------------------------------------------------------- */
+
+:root {
+  /* Core palette */
+  --page: #0D1420;
+  --side: #111827;
+  --panel: #151D2C;
+  --edge: #2B3545;
+  --raised: #1E293B;
+  --ink: #F8FAFC;
+  --muted: #98A2B3;
+  --muted-foreground: #94A3B8;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+
+  /* Status colors */
+  --good: #22C55E;
+  --warn: #F59E0B;
+  --bad: #EF4444;
+  --violet: #8B5CF6;
+
+  /* Legacy aliases */
+  --background: var(--page);
+  --sidebar: var(--side);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --success: var(--good);
+  --warning: var(--warn);
+  --error: var(--bad);
+  --card: var(--panel);
+  --border: var(--edge);
+
+  /* Spacing tokens */
+  --gutter: 20px;
+  --card-padding: 32px;
+  --icon-container: 52px;
+
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------
+   Light Theme
+   ------------------------------------------------------- */
+
+:root.light,
+:root[data-theme="light"] {
+  --page: #F8FAFC;
+  --side: #FFFFFF;
+  --panel: #FFFFFF;
+  --edge: #E2E8F0;
+  --raised: #F1F5F9;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --muted-foreground: #64748B;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+
+  --good: #15803D;
+  --warn: #B45309;
+  --bad: #DC2626;
+  --violet: #7C3AED;
+
+  color-scheme: light;
+}
+
+/* -------------------------------------------------------
+   Base Styles
+   Keep inside Tailwind's base layer so utilities work.
+   ------------------------------------------------------- */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.3);
+    color: var(--ink);
+  }
+}
+
+/* -------------------------------------------------------
+   Custom Components
+   Keep inside the components layer so Tailwind utility
+   classes can override component defaults.
+   ------------------------------------------------------- */
+
+@layer components {
+  /* Application layout */
+
+  .app-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--page);
+  }
+
+  .workspace-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .workspace-header {
+    position: relative;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .workspace-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) var(--page);
+    scrollbar-gutter: stable;
+    background: var(--page);
+  }
+
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 40px;
+  }
+
+  /* Dashboard grid */
+
+  .dashboard-grid {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* KPI cards */
+
+  .card {
+    min-width: 0;
+    min-height: 240px;
+    padding: var(--card-padding);
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: #3A4B5C;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Icon containers */
+
+  .icon-container {
+    width: var(--icon-container);
+    height: var(--icon-container);
+    flex-shrink: 0;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+  }
+
+  .icon-container.primary,
+  .icon-container.info {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60A5FA;
+  }
+
+  .icon-container.success {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--good);
+  }
+
+  .icon-container.warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--warn);
+  }
+
+  .icon-container.error {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--bad);
+  }
+
+  .icon-container.violet {
+    background: rgba(139, 92, 246, 0.12);
+    color: #A78BFA;
+  }
+
+  /* Card typography */
+
+  .card-title {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .card-subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .card-subtext {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .card-header {
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 52px;
+    padding: 12px 22px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--panel);
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--raised);
+    border-color: var(--muted);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--raised);
+    color: var(--ink);
+  }
+
+  .btn-add-service {
+    min-height: 56px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* Select controls */
+
+  .select {
+    min-height: 52px;
+    padding: 12px 16px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .select:hover {
+    border-color: var(--muted);
+  }
+
+  .select option {
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  /* Skeleton loading */
+
+  .skeleton {
+    background: var(--raised);
+    border-radius: 8px;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Glow effects */
+
+  .logo-glow {
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+  }
+
+  .btn-glow:hover:not(:disabled) {
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.35);
+  }
+
+  /* Chart containers */
+
+  .chart-container {
+    min-width: 0;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+  }
+
+  /* Empty states */
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 220px;
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* Status badges */
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 14px;
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .status-operational {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--good);
+  }
+
+  .status-degraded {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--warn);
+  }
+
+  .status-down {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--bad);
+  }
+
+  .status-unknown {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--muted);
+  }
+
+  /* Responsive layout */
+
+  @media (max-width: 1024px) {
+    .dashboard-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+      padding: 28px;
+    }
+
+    .card {
+      min-height: 220px;
+      padding: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dashboard-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main-content {
+      padding: 20px;
+    }
+
+    .card {
+      min-height: 200px;
+      padding: 22px;
+    }
+
+    .card-title {
+      font-size: 36px;
+    }
+
+    .chart-container {
+      padding: 20px;
+    }
+  }
+}
+
+/* -------------------------------------------------------
+   Animations
+   ------------------------------------------------------- */
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* -------------------------------------------------------
+   Scrollbar Styling
+   ------------------------------------------------------- */
+
+.workspace-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.workspace-content::-webkit-scrollbar-track {
+  background: var(--page);
+}
+
+.workspace-content::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border-radius: 8px;
+}
+
+.workspace-content::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* -------------------------------------------------------
+   Accessibility — Reduced Motion
+   ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
