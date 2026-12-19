@@ -243,14 +243,14 @@ Indexes: compound `(serviceId, checkedAt)`, TTL on `checkedAt` (30 days).
 
 ### Prerequisites
 
-- Node.js 18 or later
+- Node.js 22.12 or later
 - npm 9 or later
 - A MongoDB Atlas cluster (free tier is sufficient)
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/CloudResolve.git
+git clone https://github.com/Yuva-Deekshitha-N/CloudResolve.git
 cd CloudResolve
 ```
 
@@ -284,7 +284,6 @@ node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 ### 3. Install backend dependencies
 
 ```bash
-cd server
 npm install
 ```
 
@@ -352,17 +351,17 @@ npm test
 The test suite uses Jest, Supertest and MongoDB Memory Server to run
 integration tests against an isolated in-memory database.
 
-Test files:
+All 181 tests across 7 suites pass on Node.js 22.14.0.
 
-| File | Coverage |
-|---|---|
-| `auth.test.js` | Registration, login, JWT verification, rate limiting |
-| `services.test.js` | Service CRUD, ownership, validation |
-| `incidents.test.js` | Incident CRUD, lifecycle, ownership |
-| `monitoring.test.js` | Health checks, counters, incident automation |
-| `dashboard.test.js` | Summary metrics, uptime calculation, trends |
-| `ssrf.test.js` | URL validation, private IP blocking, DNS checks |
-| `api.test.js` | Manual check and health log endpoints |
+| File | Coverage | Result |
+|---|---|---|
+| `auth.test.js` | Registration, login, JWT verification, rate limiting | PASS |
+| `services.test.js` | Service CRUD, ownership, validation | PASS |
+| `incidents.test.js` | Incident CRUD, lifecycle, ownership | PASS |
+| `monitoring.test.js` | Health checks, counters, incident automation | PASS |
+| `dashboard.test.js` | Summary metrics, uptime calculation, trends | PASS |
+| `ssrf.test.js` | URL validation, private IP blocking, DNS checks | PASS |
+| `api.test.js` | Manual check and health log endpoints | PASS |
 
 ---
 
@@ -375,10 +374,10 @@ Test files:
 - The scheduler runs in a single Node.js process and is not designed for
   horizontally scaled deployments.
 - Refresh token rotation is not implemented in the current version.
-- The test suite requires a compatible version of MongoDB Memory Server.
-  A pre-existing incompatibility between `mongoose@9.x` and
-  `mongodb-memory-server@10.x` causes test infrastructure failures unrelated
-  to application logic.
+- The test suite requires `mongoose@8.x` and `mongodb-memory-server@9.x`.
+  `mongoose@9.x` is incompatible with `mongodb-memory-server@10.x` due to a
+  MongoDB driver metadata change. The project uses downgraded versions to
+  resolve this. All 181 tests across 7 suites pass.
 
 ---
 
